@@ -1,6 +1,8 @@
 name: Build Flutter APK
 
 on:
+  pull_request:
+
   workflow_dispatch:
     inputs:
       flutter_version:
@@ -34,7 +36,7 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
         with:
-          flutter-version: ${{ github.event.inputs.flutter_version }}
+          flutter-version: ${{ github.event.inputs.flutter_version || 'stable' }}
           cache: true
           channel: stable
 
